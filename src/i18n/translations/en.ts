@@ -1,6 +1,8 @@
 export default {
   meta: {
     title: "Moat Atlas — the geology of defensibility",
+    /** The home page's <title>: the search phrasing. `title` stays the site name (manifest, twin, llms.txt). */
+    seoTitle: "Moat test: how hard is your product to copy? — Moat Atlas",
     description:
       "An interactive cross-section of 35 defensibility mechanics: rock types, depths, digging tools, and a survey to measure your own moat.",
   },
@@ -147,8 +149,9 @@ export default {
   },
   catalogue: {
     meta: {
-      title: "Catalogue — Moat Atlas",
-      description: "All 35 defensibility mechanics as a sortable list: rock, depth, capital, solo, AI, rent.",
+      title: "35 types of moats in business: the full catalogue — Moat Atlas",
+      description:
+        "All 35 types of business moats in one sortable list, from network effects and switching costs to regulatory capture: depth, capital, solo reach, AI risk.",
     },
     heading: "Catalogue",
     tagline: "35 sheets",
@@ -166,6 +169,12 @@ export default {
     backToAtlas: "← Back to the section",
   },
   sheet: {
+    /** The sheet's <title> and description tail; `titleNamed` when the name already says "moat". */
+    meta: {
+      title: "{name} as a moat: examples and depth",
+      titleNamed: "{name}: examples and depth",
+      tail: " Company examples, depth and AI risk.",
+    },
     eyebrow: "Sheet",
     passport: "Passport",
     years: "Time to dig",
@@ -199,8 +208,9 @@ export default {
   },
   calculator: {
     meta: {
-      title: "Calculator — Moat Atlas",
-      description: "Twelve questions that measure the depth of your own moat.",
+      title: "Moat calculator: score your moat in 12 questions — Moat Atlas",
+      description:
+        "A free moat test: answer 12 questions about your product and get your moat's depth on a 4-level scale and which of the 35 moats you have. No signup.",
     },
     heading: "Your moat",
     tagline: "sheet II",
@@ -218,9 +228,9 @@ export default {
   },
   strategies: {
     meta: {
-      title: "80 strategies — Moat Atlas",
+      title: "80 competitive strategies and the moats they grow into — Moat Atlas",
       description:
-        "The 80 strategies from kepano's “Many ways to win” as a filterable table — and which of them grow into one of the 35 moats.",
+        "80 competitive strategies from kepano's “Many ways to win” as a filterable table, and which of them grow into one of the 35 business moats.",
     },
     heading: "80 strategies",
     tagline: "sheet III",
