@@ -55,7 +55,7 @@ export interface StrategyStrings {
 
 export const strategyPage: Record<"en" | "ru", StrategyStrings> = {
   en: {
-    meta: { title: "{name} — a strategy in the Moat Atlas" },
+    meta: { title: "{name}: a competitive strategy and the moats it builds — Moat Atlas" },
     eyebrow: "strategy",
     kinds: {
       direct: "direct",
@@ -91,7 +91,7 @@ export const strategyPage: Record<"en" | "ru", StrategyStrings> = {
     },
   },
   ru: {
-    meta: { title: "{name} — стратегия в Атласе рвов" },
+    meta: { title: "{name}: конкурентная стратегия и её рвы — Атлас рвов" },
     eyebrow: "стратегия",
     kinds: {
       direct: "напрямую",

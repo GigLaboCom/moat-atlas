@@ -21,7 +21,7 @@ import { cookiesPage } from "../../i18n/translations/pages/cookies";
 import { creditsPage } from "../../i18n/translations/pages/credits";
 import { strategyPage } from "../../i18n/translations/pages/strategy";
 import { homeDescription } from "../home";
-import { descriptionOf } from "../strategy-pages";
+import { DESCRIPTION_MAX, descriptionOf } from "../strategy-pages";
 import { nameOf } from "../strategies";
 import { siteUrl } from "../url";
 
@@ -75,8 +75,9 @@ export const NOT_LISTED: { path: string; why: string }[] = [
  */
 export function shortTitle(page: PageEntry): string {
   const t = getTranslations(page.locale);
-  // A strategy page's title is a sentence around the name, not name + suffix.
+  // Strategy and sheet titles are a sentence around the name, not name + suffix.
   if (page.strategy) return nameOf(page.strategy, page.locale);
+  if (page.kind === "sheet" && page.n) return getMoatStrings(page.locale, page.n).name;
   return page.title.replace(new RegExp(`\\s*[—-]\\s*${t.atlas.title}$`), "");
 }
 
@@ -84,10 +85,27 @@ export function shortTitle(page: PageEntry): string {
 export function sheetMeta(locale: Locale, n: number) {
   const t = getTranslations(locale);
   const s = getMoatStrings(locale, n);
+  const m = t.sheet.meta;
+  const template = /(^|\s)(moat|ров)(\s|$)/i.test(s.name) ? m.titleNamed : m.title;
   return {
-    title: `${s.name} — ${t.atlas.title}`,
-    description: s.essence || t.catalogue.meta.description,
+    title: `${template.replace("{name}", s.name)} — ${t.atlas.title}`,
+    description: s.essence ? sheetDescription(s.essence, m.tail) : t.catalogue.meta.description,
   };
+}
+
+/**
+ * The essence's first sentence, clipped to a snippet's length; a short one gets
+ * the tail that says what else the sheet carries. The full essence runs 300–400
+ * characters and would be cut mid-word by the search engine.
+ */
+function sheetDescription(essence: string, tail: string): string {
+  const text = essence.replace(/\s+/g, " ").trim();
+  let first = text.match(/^.*?[.!?…](?=\s|$)/)?.[0] ?? text;
+  if (first.length > DESCRIPTION_MAX) {
+    const cut = first.slice(0, DESCRIPTION_MAX - 1);
+    first = `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:—–-]$/, "")}…`;
+  }
+  return first.length + tail.length <= DESCRIPTION_MAX ? first + tail : first;
 }
 
 /**
